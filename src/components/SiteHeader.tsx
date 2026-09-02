@@ -3,12 +3,16 @@ import { fadeUp } from "../lib/motion";
 
 export function SiteHeader({
   privacy,
-  deleteAccount
+  deleteAccount,
+  login
 }: {
   privacy?: boolean;
   deleteAccount?: boolean;
+  login?: boolean;
 }) {
-  const secondaryLink = deleteAccount
+  const secondaryLink = login
+    ? { href: "/", label: "Home" }
+    : deleteAccount
     ? { href: "/", label: "Home" }
     : privacy
       ? { href: "/", label: "Home" }
@@ -41,7 +45,15 @@ export function SiteHeader({
         >
           {secondaryLink.label}
         </a>
-        {!privacy && !deleteAccount ? (
+        {!privacy && !deleteAccount && !login ? (
+          <a
+            href="/login"
+            className="rounded-full border border-ink/10 bg-white/80 px-5 py-3 text-sm font-bold text-ink backdrop-blur transition hover:border-tide/30 hover:text-tide"
+          >
+            Login
+          </a>
+        ) : null}
+        {!privacy && !deleteAccount && !login ? (
           <a
             href="#download"
             className="rounded-full border border-ink/10 bg-white/80 px-5 py-3 text-sm font-bold text-ink backdrop-blur transition hover:border-tide/30 hover:text-tide"
